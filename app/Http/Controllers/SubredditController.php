@@ -3,67 +3,34 @@
 namespace App\Http\Controllers;
 
 use App\Models\Subreddit;
-use Illuminate\Http\Request;
+use App\Models\User;
+use App\Features\Subreddit\SubredditService;
+use App\Http\Requests\StoreSubredditRequest;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\View\View;
+use Illuminate\Support\Facades\Auth;
 
 class SubredditController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function __construct(
+        private SubredditService $subredditService
+    ) {}
+
+    public function index(): View
     {
-        $subreddits = Subreddit::withCount('posts')
-            ->orderBy('subscribers_count', 'desc')
-            ->paginate(20);
-        
+        $subreddits = $this->subredditService->getPopularSubreddits(20);
         return view('subreddits.index', compact('subreddits'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function show(Subreddit $subreddit): View
     {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(Subreddit $subreddit)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Subreddit $subreddit)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Subreddit $subreddit)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Subreddit $subreddit)
-    {
-        //
+        $posts = $subreddit->posts()
+            ->approved()
+            ->with(['user', 'votes'])
+            ->orderBy('is_pinned', 'desc')
+            ->orderBy('created_at', 'desc')
+            ->paginate(10);
+            
+        return view('subreddits.show', compact('subreddit', 'posts'));
     }
 }

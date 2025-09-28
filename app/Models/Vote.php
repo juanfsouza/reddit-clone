@@ -9,7 +9,6 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 class Vote extends Model
 {
-    /** @use HasFactory<\Database\Factories\VoteFactory> */
     use HasFactory;
 
     protected $fillable = [

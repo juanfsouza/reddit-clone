@@ -10,7 +10,6 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class Post extends Model
 {
-    /** @use HasFactory<\Database\Factories\PostFactory> */
     use HasFactory;
 
     protected $fillable = [
@@ -65,5 +64,20 @@ class Post extends Model
     public function downvotes(): MorphMany
     {
         return $this->votes()->where('type', 'downvote');
+    }
+
+    public function scopeApproved($query)
+    {
+        return $query->where('is_approved', true);
+    }
+
+    public function getScoreAttribute(): int
+    {
+        return $this->upvotes()->count() - $this->downvotes()->count();
+    }
+
+    public function getTimeAgoAttribute(): string
+    {
+        return $this->created_at->diffForHumans();
     }
 }

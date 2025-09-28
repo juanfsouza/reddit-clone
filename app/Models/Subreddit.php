@@ -10,7 +10,6 @@ use Illuminate\Support\Str;
 
 class Subreddit extends Model
 {
-    /** @use HasFactory<\Database\Factories\SubredditFactory> */
     use HasFactory;
 
     protected $fillable = [
@@ -34,6 +33,7 @@ class Subreddit extends Model
         
         static::creating(function ($subreddit) {
             $subreddit->slug = Str::slug($subreddit->name);
+            $subreddit->subscribers_count = 0;
         });
     }
 
@@ -47,8 +47,8 @@ class Subreddit extends Model
         return $this->hasMany(Post::class);
     }
 
-    public function subscribers(): HasMany
+    public function canEdit(User $user): bool
     {
-        return $this->hasMany(SubredditSubscription::class);
+        return $this->user_id === $user->id || $user->isAdmin();
     }
 }

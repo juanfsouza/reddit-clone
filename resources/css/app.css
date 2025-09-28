@@ -11,9 +11,25 @@
     @apply text-gray-400 hover:text-reddit-orange transition-colors;
 }
 
-.reddit-downvote {
-    @apply text-gray-400 hover:text-blue-600 transition-colors;
-}
+        .reddit-downvote {
+            @apply text-gray-400 hover:text-blue-600 transition-colors;
+        }
+
+        .reddit-blue {
+            @apply text-blue-600;
+        }
+
+        .reddit-orange {
+            @apply text-orange-500;
+        }
+
+        .bg-reddit-orange {
+            @apply bg-orange-500;
+        }
+
+        .bg-reddit-blue {
+            @apply bg-blue-600;
+        }
 @source '../../storage/framework/views/*.php';
 @source '../**/*.blade.php';
 @source '../**/*.js';
