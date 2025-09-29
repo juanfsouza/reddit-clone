@@ -1,130 +1,76 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-    <div class="flex gap-8">
-        <!-- Main content -->
-        <div class="flex-1 max-w-2xl">
-            <!-- Sort options -->
-            <div class="bg-white rounded-lg border border-gray-200 p-4 mb-6">
-                <div class="flex space-x-4">
-                    <button class="text-reddit-blue font-medium border-b-2 border-reddit-blue pb-2">Hot</button>
-                    <button class="text-gray-500 hover:text-gray-700 pb-2">New</button>
-                    <button class="text-gray-500 hover:text-gray-700 pb-2">Top</button>
-                    <button class="text-gray-500 hover:text-gray-700 pb-2">Rising</button>
+<div class="p-6">
+    <!-- Statistics Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div class="stat-card blue">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-secondary mb-2">Quantidade de usuários</p>
+                    <p class="text-3xl font-bold text-primary">10,000</p>
                 </div>
-            </div>
-
-            <!-- Posts -->
-            <div class="space-y-4">
-                {{-- 
-                    Usando o componente post-card para exibir posts
-                    Isso torna o código mais limpo e reutilizável
-                --}}
-                @forelse($posts ?? [] as $post)
-                    <x-post-card :post="$post" />
-                @empty
-                    {{-- Se não houver posts, exibe posts de exemplo --}}
-                    <div class="text-center py-12">
-                        <div class="text-gray-500 mb-4">
-                            <svg class="w-16 h-16 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                            </svg>
-                            <h3 class="text-lg font-medium text-gray-900 mb-2">Nenhum post encontrado</h3>
-                            <p class="text-gray-500">Seja o primeiro a criar um post!</p>
-                        </div>
-                        <a href="{{ route('posts.create') }}" 
-                           class="inline-flex items-center px-4 py-2 bg-reddit-orange text-white rounded-lg hover:bg-orange-600 transition-colors">
-                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-                            </svg>
-                            Criar Primeiro Post
-                        </a>
-                    </div>
-                @endforelse
+                <div class="w-12 h-12 bg-accent-blue rounded-lg flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
+                    </svg>
+                </div>
             </div>
         </div>
 
-        <!-- Sidebar -->
-        <div class="w-80">
-            <!-- Popular Communities -->
-            <div class="reddit-card p-4 mb-6">
-                <h3 class="font-semibold text-gray-900 mb-4">Popular Communities</h3>
-                <div class="space-y-3">
-                    <div class="flex items-center justify-between">
-                        <div class="flex items-center">
-                            <div class="w-8 h-8 bg-reddit-orange rounded-full flex items-center justify-center text-white text-xs font-bold">
-                                L
-                            </div>
-                            <div class="ml-3">
-                                <div class="text-sm font-medium text-gray-900">r/laravel</div>
-                                <div class="text-xs text-gray-500">125k members</div>
-                            </div>
-                        </div>
-                        <button class="bg-reddit-blue text-white px-3 py-1 rounded-full text-xs font-medium hover:bg-blue-600">
-                            Join
-                        </button>
-                    </div>
-                    
-                    <div class="flex items-center justify-between">
-                        <div class="flex items-center">
-                            <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
-                                P
-                            </div>
-                            <div class="ml-3">
-                                <div class="text-sm font-medium text-gray-900">r/programming</div>
-                                <div class="text-xs text-gray-500">89k members</div>
-                            </div>
-                        </div>
-                        <button class="bg-reddit-blue text-white px-3 py-1 rounded-full text-xs font-medium hover:bg-blue-600">
-                            Join
-                        </button>
-                    </div>
-                    
-                    <div class="flex items-center justify-between">
-                        <div class="flex items-center">
-                            <div class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
-                                W
-                            </div>
-                            <div class="ml-3">
-                                <div class="text-sm font-medium text-gray-900">r/webdev</div>
-                                <div class="text-xs text-gray-500">67k members</div>
-                            </div>
-                        </div>
-                        <button class="bg-reddit-blue text-white px-3 py-1 rounded-full text-xs font-medium hover:bg-blue-600">
-                            Join
-                        </button>
-                    </div>
+        <div class="stat-card green">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-secondary mb-2">Quantidade de posts</p>
+                    <p class="text-3xl font-bold text-primary">10,000</p>
+                </div>
+                <div class="w-12 h-12 bg-accent-green rounded-lg flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd"/>
+                    </svg>
                 </div>
             </div>
+        </div>
 
-            <!-- About -->
-            <div class="reddit-card p-4">
-                <h3 class="font-semibold text-gray-900 mb-4">About</h3>
-                <p class="text-sm text-gray-600 mb-4">
-                    Welcome to our Reddit Clone! This is a demonstration project showcasing modern web development with Laravel, FilamentPHP, and TailwindCSS.
-                </p>
-                <div class="space-y-2 text-sm">
-                    <div class="flex justify-between">
-                        <span class="text-gray-500">Members</span>
-                        <span class="font-medium">1,337</span>
-                    </div>
-                    <div class="flex justify-between">
-                        <span class="text-gray-500">Online</span>
-                        <span class="font-medium">42</span>
-                    </div>
-                    <div class="flex justify-between">
-                        <span class="text-gray-500">Created</span>
-                        <span class="font-medium">{{ date('M j, Y') }}</span>
-                    </div>
+        <div class="stat-card purple">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-secondary mb-2">Quantidade de replies</p>
+                    <p class="text-3xl font-bold text-primary">10,000</p>
                 </div>
-                
-                <div class="mt-4 pt-4 border-t border-gray-200">
-                    <a href="/admin" class="block w-full bg-reddit-orange text-white text-center py-2 rounded-lg font-medium hover:bg-orange-600 transition-colors">
-                        Admin Panel
+                <div class="w-12 h-12 bg-accent-purple rounded-lg flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM7 9H5v2h2V9zm8 0h-2v2h2V9zM9 9h2v2H9V9z" clip-rule="evenodd"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Posts Section -->
+    <div class="p-5 rounded-lg bg-secondary border-card">
+        <h2 class="text-xl font-bold text-primary mb-6">Veja os últimos posts das comunidades que você segue</h2>
+        
+        <div class="space-y-4">
+            @forelse($posts ?? [] as $post)
+                <x-post-card :post="$post" />
+            @empty
+                <div class="text-center py-12">
+                    <div class="text-muted mb-4">
+                        <svg class="w-16 h-16 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        <h3 class="text-lg font-medium text-primary mb-2">Nenhum post encontrado</h3>
+                        <p class="text-secondary">Seja o primeiro a criar um post!</p>
+                    </div>
+                    <a href="#" class="btn btn-primary">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                        </svg>
+                        Criar Primeiro Post
                     </a>
                 </div>
-            </div>
+            @endforelse
         </div>
     </div>
 </div>

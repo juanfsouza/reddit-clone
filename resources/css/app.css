@@ -1,35 +1,390 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-/* Custom Reddit-like styles */
-.reddit-card {
-    @apply bg-white border border-gray-200 rounded-lg shadow-sm;
+
+:root {
+  /* Background Colors */
+  --bg-primary: #0B0A12;
+  --bg-secondary: #111018;
+  --bg-tertiary: #00063d31;
+  --bg-card: #111018;
+  --bg-hover: #16141f;
+  
+  /* Text Colors */
+  --text-primary: #FFFFFF;
+  --text-secondary: #B0B0B0;
+  --text-muted: #808080;
+  --text-accent: #E0E0E0;
+  
+  /* Accent Colors */
+  --accent-primary: #0B0A12;
+  --accent-blue: #4A90E2;
+  --accent-green: #7ED321;
+  --accent-red: #E74C3C;
+  --accent-orange: #FF6B35;
+  --accent-yellow: #FFD700;
+  
+  /* Status Colors */
+  --success: #7ED321;
+  --warning: #FFD700;
+  --error: #E74C3C;
+  --info: #4A90E2;
+  
+  /* Border & Shadow */
+  --border-color: #3333337a;
+  --border-light: #404040;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.5);
+  
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  
+  /* Border Radius */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  
+  /* Transitions */
+  --transition-fast: 0.15s ease-in-out;
+  --transition-normal: 0.3s ease-in-out;
+  --transition-slow: 0.5s ease-in-out;
 }
 
-.reddit-upvote {
-    @apply text-gray-400 hover:text-reddit-orange transition-colors;
+/* Base Styles */
+* {
+  box-sizing: border-box;
 }
 
-        .reddit-downvote {
-            @apply text-gray-400 hover:text-blue-600 transition-colors;
-        }
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+}
 
-        .reddit-blue {
-            @apply text-blue-600;
-        }
+/* Component Styles */
+.sidebar {
+  background-color: var(--bg-secondary);
+  border-right: 1px solid var(--border-color);
+}
 
-        .reddit-orange {
-            @apply text-orange-500;
-        }
+.main-content {
+  background-color: var(--bg-primary);
+}
 
-        .bg-reddit-orange {
-            @apply bg-orange-500;
-        }
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-normal);
+}
 
-        .bg-reddit-blue {
-            @apply bg-blue-600;
-        }
+.card:hover {
+  background-color: var(--bg-hover);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.stat-card {
+  background: linear-gradient(235deg, var(--bg-card) 0%, var(--bg-tertiary) 100%);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  padding: var(--space-lg);
+  transition: all var(--transition-normal);
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.stat-card.blue {
+  border-left: 4px solid var(--accent-blue);
+}
+
+.stat-card.green {
+  border-left: 4px solid var(--accent-green);
+}
+
+.stat-card.purple {
+  border-left: 4px solid var(--accent-purple);
+}
+
+/* Button Styles */
+.btn {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.btn-primary {
+  cursor: pointer;
+  padding: 1em;
+  font-size: 1em;
+  width: 7em;
+  aspect-ratio: 1/0.25;
+  background-size: 200% 200%;
+  transition: all 0.3s ease-in-out;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.3) 50%,
+    transparent 70%
+  );
+  transform: rotate(45deg);
+  animation: shine 3s infinite;
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-100%) translateY(-100%) rotate(45deg);
+  }
+  100% {
+    transform: translateX(100%) translateY(100%) rotate(45deg);
+  }
+}
+
+.btn-secondary {
+  background-color: var(--bg-tertiary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--text-secondary);
+}
+
+.btn-ghost:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+/* Post Card Styles */
+.post-card {
+  background: linear-gradient(
+    135deg,
+    var(--bg-card) 0%,
+    var(--bg-secondary) 50%,
+    var(--bg-primary) 100%
+  );
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-md);
+  transition: all var(--transition-normal);
+}
+
+.post-card:hover {
+  background-color: var(--bg-hover);
+  border-color: var(--border-light);
+  box-shadow: var(--shadow-md);
+}
+
+/* Community Badge */
+.community-badge {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Vote Buttons */
+.vote-btn {
+  background-color: transparent;
+  border: none;
+  color: var(--text-muted);
+  padding: var(--space-xs);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+
+.vote-btn:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-hover);
+}
+
+.vote-btn.upvote:hover {
+  color: var(--accent-green);
+  background-color: var(--bg-hover);
+}
+
+.vote-btn.downvote:hover {
+  color: var(--accent-red);
+  background-color: var(--bg-hover);
+}
+
+.vote-btn.active.upvote {
+  color: var(--accent-green);
+  background-color: var(--bg-hover);
+}
+
+.vote-btn.active.downvote {
+  color: var(--accent-red);
+  background-color: var(--bg-hover);
+}
+
+.border-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-md);
+  transition: all var(--transition-normal);
+}
+
+/* Sidebar Navigation */
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: all var(--transition-fast);
+  margin-bottom: var(--space-xs);
+}
+
+.nav-item:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.nav-item.active {
+  background-color: var(--accent-purple);
+  color: var(--text-primary);
+}
+
+/* Community List */
+.community-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: all var(--transition-fast);
+  margin-bottom: var(--space-xs);
+}
+
+.community-item:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.community-item.active {
+  background-color: var(--accent-purple);
+  color: var(--text-primary);
+}
+
+/* Text Styles */
+.text-primary {
+  color: var(--text-primary);
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.text-accent {
+  color: var(--text-accent);
+}
+
+/* Background Styles */
+.bg-primary {
+  background-color: var(--bg-primary);
+}
+
+.bg-secondary {
+  background-color: var(--bg-secondary);
+}
+
+.bg-card {
+  background-color: var(--bg-card);
+}
+
+/* Code Blocks */
+.code-block {
+  background-color: #1a1a1a;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  overflow-x: auto;
+  font-family: 'Fira Code', 'Monaco', 'Consolas', monospace;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.code-block pre {
+  margin: 0;
+  color: #e0e0e0;
+}
+
+.code-block code {
+  color: #e0e0e0;
+}
+
+/* Syntax highlighting */
+.code-block .keyword { color: #ff79c6; }
+.code-block .string { color: #f1fa8c; }
+.code-block .comment { color: #6272a4; }
+.code-block .function { color: #50fa7b; }
+.code-block .variable { color: #8be9fd; }
+
+/* Utility Classes */
+.transition-all {
+  transition: all var(--transition-normal);
+}
+
+.transition-fast {
+  transition: all var(--transition-fast);
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+}
+
+.hover-scale:hover {
+  transform: scale(1.05);
+}
 @source '../../storage/framework/views/*.php';
 @source '../**/*.blade.php';
 @source '../**/*.js';

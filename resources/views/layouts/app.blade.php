@@ -1,90 +1,122 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="pt-BR">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'Reddit Clone') }}</title>
+    <title>3Pontos Community</title>
 
     <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="font-sans antialiased bg-gray-100">
-    <!-- Navigation -->
-    <nav class="bg-white border-b border-gray-200 fixed w-full top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16">
-                <div class="flex items-center">
-                    <!-- Logo -->
-                    <div class="flex-shrink-0">
-                        <a href="{{ route('home') }}" class="flex items-center">
-                            <div class="w-8 h-8 bg-reddit-orange rounded-full flex items-center justify-center">
-                                <span class="text-white font-bold text-sm">R</span>
+<body class="bg-primary text-primary">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <aside class="sidebar w-64 flex-shrink-0">
+            <div class="p-6">
+                <!-- Logo -->
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-8 h-8 bg-accent-purple rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-primary">3Pontos</h1>
+                        <p class="text-sm text-secondary">Community</p>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="space-y-2">
+                    <a href="{{ route('home') }}" class="nav-item {{ request()->routeIs('home') ? 'active' : '' }}">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                        </svg>
+                        Home
+                    </a>
+                </nav>
+
+                <!-- Communities Section -->
+                <div class="mt-8">
+                    <h3 class="text-sm font-semibold text-secondary mb-4">Minhas comunidades</h3>
+                    <div class="space-y-1">
+                        <a href="#" class="community-item">
+                            <div class="flex items-center gap-3">
+                                <span class="text-lg">😎</span>
+                                <span>UI/UX</span>
                             </div>
-                            <span class="ml-2 text-xl font-bold text-gray-900">Reddit Clone</span>
+                            <span class="community-badge">+999</span>
+                        </a>
+                        <a href="#" class="community-item">
+                            <div class="flex items-center gap-3">
+                                <span class="text-lg">🔥</span>
+                                <span>Flamengo</span>
+                            </div>
+                            <span class="community-badge">+999</span>
+                        </a>
+                        <a href="#" class="community-item">
+                            <div class="flex items-center gap-3">
+                                <span class="text-lg">🌱</span>
+                                <span>Jardinagem</span>
+                            </div>
+                            <span class="community-badge">+999</span>
+                        </a>
+                        <a href="#" class="community-item active">
+                            <div class="flex items-center gap-3">
+                                <span class="text-lg">🤓</span>
+                                <span>Dev</span>
+                            </div>
+                            <span class="community-badge">+999</span>
                         </a>
                     </div>
-                    
-                    <!-- Search -->
-                    <div class="hidden md:block ml-10">
-                        <div class="relative">
-                            <input type="text" placeholder="Search communities and posts" 
-                                   class="w-96 pl-10 pr-4 py-2 border border-gray-300 rounded-full focus:outline-none focus:border-reddit-blue">
-                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21 21-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                                </svg>
-                            </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content flex-1 flex flex-col">
+            <!-- Top Header -->
+            <header class="bg-secondary border-b border-zinc-800 px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-2xl font-bold text-primary">Olá, $user</h1>
+                        <p class="text-secondary">Confira as estatísticas das comunidades que você segue</p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <button class="btn btn-ghost">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                        </button>
+                        <button class="btn btn-ghost">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                            </svg>
+                        </button>
+                        <button class="btn btn-ghost">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5 5v-5zM4.828 7l2.586 2.586a2 2 0 002.828 0L12 7H4.828zM4.828 17l2.586-2.586a2 2 0 012.828 0L12 17H4.828z"/>
+                            </svg>
+                        </button>
+                        <div class="w-8 h-8 bg-accent-purple rounded-full flex items-center justify-center">
+                            <span class="text-sm font-semibold text-white">U</span>
                         </div>
                     </div>
                 </div>
+            </header>
 
-                <!-- Right side -->
-                <div class="flex items-center space-x-4">
-                    <a href="{{ route('subreddits.create') }}" 
-                       class="bg-reddit-blue text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-blue-600 transition-colors">
-                        Create Community
-                    </a>
-                    <a href="{{ route('posts.create') }}" 
-                       class="bg-reddit-orange text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-orange-600 transition-colors">
-                        Create Post
-                    </a>
-                    
-                    <!-- Auth buttons -->
-                    @auth
-                        <div class="flex items-center space-x-2">
-                            <span class="text-gray-700">{{ Auth::user()->name }}</span>
-                            <form method="POST" action="{{ route('logout') }}">
-                                @csrf
-                                <button type="submit" class="text-gray-500 hover:text-gray-700">Logout</button>
-                            </form>
-                        </div>
-                    @else
-                        <a href="{{ route('login') }}" class="text-reddit-blue hover:text-blue-600 font-medium">Log In</a>
-                        <a href="{{ route('register') }}" class="bg-reddit-blue text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-blue-600 transition-colors">Sign Up</a>
-                    @endauth
-                </div>
+            <!-- Page Content -->
+            <div class="flex-1 overflow-y-auto">
+                @yield('content')
             </div>
-        </div>
-    </nav>
-
-    <!-- Main content -->
-    <main class="pt-16">
-        @yield('content')
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-white border-t border-gray-200 mt-12">
-        <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
-            <div class="text-center text-gray-500 text-sm">
-                <p>&copy; {{ date('Y') }} Reddit Clone. Built with Laravel & FilamentPHP.</p>
-            </div>
-        </div>
-    </footer>
+        </main>
+    </div>
 </body>
 </html>
