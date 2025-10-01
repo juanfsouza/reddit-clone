@@ -7,6 +7,8 @@ Esse foi meu primeiro desafio em PHP. Confesso que foi difícil, pois nunca trab
 
 Obs: o projeto não ficou exatamente como eu queria e também faltaram algumas funcionalidades. Como não tenho mais tempo, vai ficar assim mesmo.
 
+<img width="1901" height="944" alt="Screenshot_2" src="https://github.com/user-attachments/assets/9ffa0890-9ad6-46ff-b813-c12f8e8e3354" />
+
 ## Stack Tecnológica
 
 - **Backend:** Laravel 12 + PHP 8.3
