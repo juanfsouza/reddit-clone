@@ -6,27 +6,18 @@ use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     * 
-     * Aqui registramos nossos Services no container de dependências do Laravel
-     * Isso permite injeção de dependência automática nos Controllers
-     */
     public function register(): void
     {
-        // Registra o SubredditService no container
-        $this->app->singleton(\App\Features\Subreddit\SubredditService::class);
-        
-        // Se tivéssemos outros services, registraríamos aqui também
-        // $this->app->singleton(\App\Services\PostService::class);
-        // $this->app->singleton(\App\Services\CommentService::class);
+        // Registrar a interface com sua implementação
+        $this->app->bind(
+            \App\Features\Subreddit\Contracts\SubredditServiceInterface::class,
+            \App\Features\Subreddit\SubredditService::class
+        );
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
-        //
+        // Registrar View Composer para a sidebar
+        view()->composer('components.sidebar', \App\View\Composers\SubredditComposer::class);
     }
 }

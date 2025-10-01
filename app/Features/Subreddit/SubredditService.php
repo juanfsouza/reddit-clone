@@ -5,8 +5,9 @@ namespace App\Features\Subreddit;
 use App\Models\Subreddit;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Collection;
+use App\Features\Subreddit\Contracts\SubredditServiceInterface;
 
-class SubredditService
+class SubredditService implements SubredditServiceInterface
 {
     public function createSubreddit(array $data, User $user): Subreddit
     {
