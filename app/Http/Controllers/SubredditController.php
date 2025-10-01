@@ -3,12 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Subreddit;
-use App\Models\User;
 use App\Features\Subreddit\SubredditService;
-use App\Http\Requests\StoreSubredditRequest;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
-use Illuminate\Support\Facades\Auth;
 
 class SubredditController extends Controller
 {
