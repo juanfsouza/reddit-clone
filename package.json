@@ -19,6 +19,7 @@
         "vite": "^7.0.4"
     },
     "dependencies": {
-        "@tailwindcss/postcss": "^4.1.13"
+        "@tailwindcss/postcss": "^4.1.13",
+        "framer-motion": "^12.23.22"
     }
 }
