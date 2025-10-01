@@ -1,69 +1,87 @@
-# Reddit Clone
 
-Um clone simplificado do Reddit construído com Laravel 12, FilamentPHP 4 e TailwindCSS.
+## Sobre o Projeto
 
-## 🚀 Tecnologias
+Este projeto é um fórum de discussão baseado em subreddits/comunidades, permitindo que usuários criem posts, comentem e votem em conteúdos.
 
-- **Backend**: Laravel 12 + PHP 8.3
-- **Admin Panel**: FilamentPHP 4
-- **Frontend**: Blade + TailwindCSS
-- **Database**: SQLite (dev) / PostgreSQL (prod)
+Esse foi meu primeiro desafio em PHP. Confesso que foi difícil, pois nunca trabalhei com Laravel e Filament. Tentei fazer sem usar IA, mas não consegui e acabei perdendo muito tempo. Eu tinha apenas 3 dias para terminar, então utilizei IA para desenvolver o backend, já que não sou muito bom em PHP, e foquei mais no frontend. Apesar de não entender muito bem o Blade no começo e nunca ter tido contato com o padrão MVC, concentrei meus esforços no design com Tailwind, CSS e JS, que são ferramentas com as quais já tenho experiência.
 
-## 📁 Estrutura do Projeto
+Obs: o projeto não ficou exatamente como eu queria e também faltaram algumas funcionalidades. Como não tenho mais tempo, vai ficar assim mesmo.
 
-```
-app/
-├── Features/           # Features organizadas por domínio
-│   └── Subreddit/     # Tudo relacionado a subreddits
-├── Http/              # Controllers e Requests
-├── Models/            # Eloquent Models
-└── Providers/         # Service Providers
+## Stack Tecnológica
 
-resources/
-├── views/
-│   ├── components/    # Blade Components
-│   ├── layouts/       # Layouts base
-│   └── subreddits/    # Views por feature
-└── css/              # Estilos TailwindCSS
-```
+- **Backend:** Laravel 12 + PHP 8.3
+- **Admin Panel:** FilamentPHP 4
+- **Frontend:** Blade Templates + TailwindCSS v4
+- **Database:** SQLite (desenvolvimento)
+- **JavaScript:** Vanilla JS com módulos ES6
 
-## 🛠️ Instalação
+## Funcionalidades Implementadas
 
-```bash
-# Instalar dependências
-composer install
-npm install
+### Core Features
+- **Subreddits (Comunidades)**
+  - Criação dinâmica via Filament
+  - Ícones e cores personalizados
+  - Contagem de subscribers
+  - Slug automático para URLs amigáveis
 
-# Configurar ambiente
-cp .env.example .env
-php artisan key:generate
+- **Posts**
+  - Tipos: Texto, Link e Imagem
+  - Sistema de votação (upvote/downvote)
+  - Associação a subreddits
+  - Posts fixados (pinned)
 
-# Executar migrations e seeders
-php artisan migrate --seed
+- **Comentários**
+  - Comentários aninhados (respostas)
+  - Sistema de votação
+  - Identificação de autor do post
+  - Exclusão de comentários próprios
 
-# Iniciar servidor
-php artisan serve
-npm run dev
-```
+- **Sistema de Votos**
+  - Upvote/downvote em posts e comentários
+  - Contagem dinâmica
+  - Feedback visual
 
-## 🔑 Acesso
+### Interface do Usuário
+- **Responsividade completa**
+  - Layout adaptativo mobile/desktop
+  - Bottom navigation no mobile
+  - Menu lateral para comunidades
 
-- **Frontend**: http://localhost:8000
-- **Admin Panel**: http://localhost:8000/admin
-  - Email: admin@reddit-clone.com
-  - Senha: password
+- **Tema Claro/Escuro**
+  - Troca com animação (View Transitions API)
+  - Persistência no localStorage
+  - Suporte a variáveis CSS
 
-## 📝 Funcionalidades
+- **Sistema de Notificações**
+  - Toast notifications no canto superior direito
+  - 4 tipos: sucesso, erro, aviso, info
+  - Animações de entrada/saída
+  - Auto-dismiss configurável
 
-- ✅ Subreddits (comunidades)
-- ✅ Posts com votos
-- ✅ Comentários
-- ✅ Painel administrativo
-- ✅ Interface responsiva
+### Painel Administrativo
+- **Gerenciamento via FilamentPHP**
+  - SubredditResource
+  - PostResource
+  - CommentResource
+  - VoteResource
 
-## 🎯 Próximos Passos
+## Decisões Técnicas
 
-- [ ] Sistema de autenticação
-- [ ] Sistema de votos interativo
-- [ ] Upload de imagens
-- [ ] Notificações
+### Backend (IA)
+- Estrutura MVC seguindo convenções do Laravel
+- Service Pattern para lógica de negócio
+- Eloquent para ORM e relacionamentos
+- FilamentPHP para painel administrativo
+
+### Frontend (Desenvolvimento Manual)
+- TailwindCSS para estilização
+- JavaScript vanilla modular
+- Blade components para reutilização
+- Animações com View Transitions API
+
+### Escolhas de Design
+- Tema escuro como padrão (inspirado no Reddit)
+- Sistema de notificações toast
+- Micro-interações
+
+Desafio 3...
