@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
-
-:root {
+/* Dark Theme (padrão) */
+:root, .dark {
   /* Background Colors */
   --bg-primary: #0B0A12;
   --bg-secondary: #111018;
-  --bg-tertiary: #00063d31;
+  --bg-tertiary: #360774a8;
   --bg-card: #111018;
   --bg-hover: #16141f;
   
@@ -56,6 +56,43 @@
   --transition-slow: 0.5s ease-in-out;
 }
 
+/* Light Theme */
+.light {
+  /* Background Colors */
+  --bg-primary: #F5F5F5;
+  --bg-secondary: #FFFFFF;
+  --bg-tertiary: #E8E4F3;
+  --bg-card: #FFFFFF;
+  --bg-hover: #F0F0F0;
+  
+  /* Text Colors */
+  --text-primary: #1A1A1B;
+  --text-secondary: #666666;
+  --text-muted: #999999;
+  --text-accent: #333333;
+  
+  /* Accent Colors */
+  --accent-primary: #FFFFFF;
+  --accent-blue: #0079D3;
+  --accent-green: #46D160;
+  --accent-red: #FF4500;
+  --accent-orange: #FF8B60;
+  --accent-yellow: #FFB000;
+  
+  /* Status Colors */
+  --success: #46D160;
+  --warning: #FFB000;
+  --error: #FF4500;
+  --info: #0079D3;
+  
+  /* Border & Shadow */
+  --border-color: #EDEFF1;
+  --border-light: #DDDDDD;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
 /* Base Styles */
 * {
   box-sizing: border-box;
@@ -66,6 +103,228 @@ body {
   color: var(--text-primary);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Utility Classes for Light Theme */
+.text-primary {
+  color: var(--text-primary) !important;
+}
+
+.text-secondary {
+  color: var(--text-secondary) !important;
+}
+
+.text-muted {
+  color: var(--text-muted) !important;
+}
+
+.bg-primary {
+  background-color: var(--bg-primary) !important;
+}
+
+.bg-secondary {
+  background-color: var(--bg-secondary) !important;
+}
+
+.bg-card {
+  background-color: var(--bg-card) !important;
+}
+
+.border-color {
+  border-color: var(--border-color) !important;
+}
+
+/* Adaptive Text Colors */
+.light .text-white {
+  color: #1A1A1B !important;
+}
+
+.light .text-zinc-400,
+.light .text-zinc-300,
+.light .text-zinc-500 {
+  color: #666666 !important;
+}
+
+.light .text-gray-400 {
+  color: #666666 !important;
+}
+
+/* Adaptive Background Colors */
+.light .bg-zinc-900 {
+  background-color: #FFFFFF !important;
+}
+
+.light .bg-zinc-800 {
+  background-color: #F5F5F5 !important;
+}
+
+.light .bg-secondary {
+  background-color: #FFFFFF !important;
+}
+
+/* Adaptive Border Colors */
+.light .border-zinc-800,
+.light .border-zinc-700 {
+  border-color: #EDEFF1 !important;
+}
+
+.light .border-gray-200 {
+  border-color: #DDDDDD !important;
+}
+
+/* Adaptive Placeholder */
+.light .placeholder-zinc-500::placeholder {
+  color: #999999 !important;
+}
+
+/* Card Shadows for Light Theme */
+.light .shadow-lg,
+.light .shadow-xl {
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Adaptive Components for Light Theme */
+.light .sidebar {
+  background-color: #FFFFFF !important;
+  border-right-color: #EDEFF1 !important;
+}
+
+.light .main-content {
+  background-color: #F5F5F5 !important;
+}
+
+.light .card {
+  background-color: #FFFFFF !important;
+  border-color: #EDEFF1 !important;
+}
+
+.light .nav-item,
+.light .community-item {
+  color: #1A1A1B !important;
+}
+
+.light .nav-item.active,
+.light .community-item.active {
+  background-color: #E8E4F3 !important;
+  color: #0079D3 !important;
+}
+
+.light .btn-ghost {
+  color: #1A1A1B !important;
+}
+
+.light .btn-ghost:hover {
+  background-color: #F0F0F0 !important;
+}
+
+/* Input and Form Styles for Light Theme */
+.light input,
+.light textarea,
+.light select {
+  background-color: #FFFFFF !important;
+  border-color: #DDDDDD !important;
+  color: #1A1A1B !important;
+}
+
+.light input:focus,
+.light textarea:focus,
+.light select:focus {
+  border-color: #0079D3 !important;
+  ring-color: #0079D3 !important;
+}
+
+/* Comment Styles for Light Theme */
+.light .comment-content {
+  color: #333333 !important;
+}
+
+/* Notification Styles for Light Theme */
+.light #notification-container .notification-item {
+  background-color: #FFFFFF !important;
+  border-color: #DDDDDD !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+.light .notification-title {
+  color: #1A1A1B !important;
+}
+
+.light .notification-message {
+  color: #666666 !important;
+}
+
+/* Mobile Menu for Light Theme */
+.light #mobile-menu > div {
+  background-color: #FFFFFF !important;
+  border-color: #EDEFF1 !important;
+}
+
+/* Badge Styles for Light Theme */
+.light .community-badge {
+  background-color: #E8E4F3 !important;
+  color: #0079D3 !important;
+}
+
+/* Vote Button Styles for Light Theme */
+.light .vote-btn {
+  color: #666666 !important;
+}
+
+.light .vote-btn:hover.upvote {
+  color: #46D160 !important;
+}
+
+.light .vote-btn:hover.downvote {
+  color: #FF4500 !important;
+}
+
+/* Post Card Styles for Light Theme */
+.light .post-card {
+  background-color: #FFFFFF !important;
+  border-color: #EDEFF1 !important;
+}
+
+.light .post-card:hover {
+  background-color: #F9F9F9 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Dropdown Menu for Light Theme */
+.light .dropdown-menu,
+.light [id^="comment-dropdown-"],
+.light #profile-dropdown {
+  background-color: #FFFFFF !important;
+  border-color: #DDDDDD !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+.light .dropdown-menu button:hover,
+.light [id^="comment-dropdown-"] button:hover,
+.light #profile-dropdown button:hover {
+  background-color: #F0F0F0 !important;
+}
+
+/* SVG Icon Colors for Light Theme */
+.light svg {
+  color: inherit;
+}
+
+/* Ring Color for Light Theme */
+.light .ring-zinc-700 {
+  --tw-ring-color: #DDDDDD !important;
+}
+
+/* Bottom Navigation for Light Theme */
+.light .lg\\:hidden.fixed.bottom-0 {
+  background-color: #FFFFFF !important;
+  border-top-color: #EDEFF1 !important;
+}
+
+/* Stat Cards for Light Theme */
+.light .stat-card {
+  background: linear-gradient(235deg, #FFFFFF 0%, #F5F5F5 100%) !important;
+  border-color: #EDEFF1 !important;
 }
 
 /* Component Styles */
@@ -189,13 +448,62 @@ body {
   color: var(--text-primary);
 }
 
+/* Textarea com borda gradiente */
+.textarea-gradient-border {
+  position: relative;
+}
+
+.textarea-gradient-border::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    #3f3f46 10%,
+    #3f3f46 90%,
+    transparent 100%
+  );
+  transition: all 0.3s ease;
+}
+
+.textarea-gradient-border:focus-within::after {
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    #312e81 20%,
+    #312e81 80%,
+    transparent 100%
+  );
+}
+
+/* Linha vertical com gradiente nas pontas */
+.reply-line {
+  position: absolute;
+  left: 15px;
+  top: -90px;
+  bottom: 80px;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #27272a 15%,
+    #27272a 85%,
+    transparent 100%
+  );
+}
+
 /* Post Card Styles */
 .post-card {
   background: linear-gradient(
     135deg,
     var(--bg-card) 0%,
     var(--bg-secondary) 50%,
-    var(--bg-primary) 100%
+    var(--bg-card) 100%
   );
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
@@ -215,8 +523,8 @@ body {
   background-color: var(--bg-tertiary);
   color: var(--text-primary);
   padding: var(--space-xs) var(--space-sm);
-  border-radius: var(--radius-sm);
-  font-size: 0.75rem;
+  border-radius: var(--radius-xl);
+  font-size: 0.60rem;
   font-weight: 600;
 }
 
@@ -369,22 +677,7 @@ body {
 .code-block .function { color: #50fa7b; }
 .code-block .variable { color: #8be9fd; }
 
-/* Utility Classes */
-.transition-all {
-  transition: all var(--transition-normal);
-}
 
-.transition-fast {
-  transition: all var(--transition-fast);
-}
-
-.hover-lift:hover {
-  transform: translateY(-2px);
-}
-
-.hover-scale:hover {
-  transform: scale(1.05);
-}
 @source '../../storage/framework/views/*.php';
 @source '../**/*.blade.php';
 @source '../**/*.js';
