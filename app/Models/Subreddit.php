@@ -26,14 +26,28 @@ class Subreddit extends Model
     protected $casts = [
         'is_private' => 'boolean',
     ];
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
 
     protected static function boot()
     {
         parent::boot();
         
         static::creating(function ($subreddit) {
-            $subreddit->slug = Str::slug($subreddit->name);
-            $subreddit->subscribers_count = 0;
+            if (empty($subreddit->slug)) {
+                $subreddit->slug = Str::slug($subreddit->name);
+            }
+            if (!isset($subreddit->subscribers_count)) {
+                $subreddit->subscribers_count = 0;
+            }
+        });
+        
+        static::updating(function ($subreddit) {
+            if ($subreddit->isDirty('name')) {
+                $subreddit->slug = Str::slug($subreddit->name);
+            }
         });
     }
 
