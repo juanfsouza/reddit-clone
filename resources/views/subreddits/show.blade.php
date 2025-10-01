@@ -16,7 +16,7 @@
     </div>
 
     <!-- Community Info -->
-    <div class="bg-card rounded-lg p-6 mb-6">
+    <div class="rounded-lg p-6 mb-6">
         <div class="flex items-start justify-between">
             <div class="flex items-center">
                 <div class="w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mr-4" 
@@ -43,8 +43,22 @@
                 </div>
             </div>
             <div class="flex gap-3">
-                <button class="btn btn-secondary">Entrou</button>
-                <button class="btn btn-primary">Criar post</button>
+                <button class="btn btn-primary">Entrou</button>
+                @auth
+                    <a href="{{ route('posts.create', ['subreddit' => $subreddit->id]) }}" class="btn btn-primary flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                        </svg>
+                        Postar
+                    </a>
+                @else
+                    <a href="{{ route('login') }}" class="btn btn-primary flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                        </svg>
+                        Criar post
+                    </a>
+                @endauth
             </div>
         </div>
     </div>
@@ -65,12 +79,21 @@
                         <h3 class="text-lg font-medium text-primary mb-2">Nenhum post encontrado</h3>
                         <p class="text-secondary">Seja o primeiro a criar um post nesta comunidade!</p>
                     </div>
-                    <button class="btn btn-primary">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-                        </svg>
-                        Criar Primeiro Post
-                    </button>
+                    @auth
+                        <a href="{{ route('posts.create', ['subreddit' => $subreddit->id]) }}" class="btn btn-primary flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                            </svg>
+                            Criar Primeiro Post
+                        </a>
+                    @else
+                        <a href="{{ route('login') }}" class="btn btn-primary flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                            </svg>
+                            Entrar para Criar Post
+                        </a>
+                    @endauth
                 </div>
             @endforelse
         </div>

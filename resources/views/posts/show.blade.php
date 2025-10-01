@@ -3,31 +3,41 @@
 @section('content')
 <div class="p-6">
     <!-- Post Header -->
-    <div class="bg-card rounded-lg p-6 mb-6">
-        <div class="flex items-center text-sm text-secondary mb-4">
-            <div class="w-8 h-8 bg-accent-purple rounded-full flex items-center justify-center text-white text-sm font-semibold mr-3">
-                {{ substr($post->user->name, 0, 1) }}
+        <div class="flex items-start gap-4 mb-4">
+            <div class="flex-shrink-0">
+                <div class="w-8 h-8 bg-accent-purple rounded-full flex items-center justify-center text-white text-sm font-semibold overflow-hidden">
+                    @if($post->user->avatar)
+                        <img src="{{ Storage::url($post->user->avatar) }}" alt="{{ $post->user->name }}" class="w-full h-full object-cover">
+                    @else
+                        {{ $post->user->avatar_initial }}
+                    @endif
+                </div>
             </div>
-            <span class="font-medium">@{{ $post->user->name }}</span>
-            <span class="mx-2">•</span>
-            <span>{{ $post->created_at->diffForHumans() }}</span>
-            <span class="mx-2">•</span>
-            <span class="text-accent-purple">r/{{ $post->subreddit->name }}</span>
+            <div class="flex-1 mt-2">
+                <div class="flex items-center text-sm text-secondary mb-2">
+                    <span>{{ $post->user->name }}</span>
+                    <span class="mx-2">•</span>
+                    <span>{{ $post->created_at->diffForHumans() }}</span>
+                </div>                
+                    <span class="font-medium text-sm text-blue-500">/{{ $post->subreddit->name }}</span>
+            </div>
+
         </div>
 
-        <h1 class="text-2xl font-bold text-primary mb-4">{{ $post->title }}</h1>
-
-        @if($post->content)
-            <div class="text-secondary mb-6 leading-relaxed">
-                {{ $post->content }}
-            </div>
-        @endif
+        <h1 class="text-2xl ml-2 font-bold text-primary mb-2">{{ $post->title }}</h1>
 
         @if($post->type === 'image' && $post->image)
             <div class="mb-6">
                 <img src="{{ Storage::url($post->image) }}" 
                      alt="{{ $post->title }}"
-                     class="max-w-full h-auto rounded-lg">
+                     class="w-full max-w-8xl rounded-lg">
+                @if($post->content)
+                    <p class="mt-3 ml-2 text-sm text-zinc-400 italic">{{ $post->content }}</p>
+                @endif
+            </div>
+        @elseif($post->content)
+            <div class="text-secondary mb-6 leading-relaxed">
+                {{ $post->content }}
             </div>
         @endif
 
@@ -52,149 +62,45 @@
             </div>
         @endif
 
-        <!-- Post Actions -->
-        <div class="flex items-center gap-4 text-sm text-secondary">
-            <button class="flex items-center gap-1 hover:text-primary transition-colors">
-                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd" d="M5.293 9.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 7.414V15a1 1 0 11-2 0V7.414L6.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
-                </svg>
-                <span>{{ $post->score }}</span>
-            </button>
-            <button class="flex items-center gap-1 hover:text-primary transition-colors">
-                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd" d="M14.707 10.293a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L9 12.586V5a1 1 0 012 0v7.586l2.293-2.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
-                </svg>
-            </button>
-            <button class="flex items-center gap-1 hover:text-primary transition-colors">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"/>
-                </svg>
-                <span>Compartilhar</span>
-            </button>
-        </div>
-    </div>
-
     <!-- Comment Form -->
-    <div class="bg-card rounded-lg p-6 mb-6">
-        <h3 class="text-lg font-semibold text-primary mb-4">Adicionar um comentário</h3>
-        <form>
+    @auth
+    <div class="rounded-2xl mb-6 border border-card">
+        <form id="comment-form" data-post-id="{{ $post->id }}">
+            <div class="textarea-gradient-border">
             <textarea 
-                class="w-full h-32 bg-secondary border border-border-color rounded-lg p-4 text-primary placeholder-secondary resize-none focus:outline-none focus:ring-2 focus:ring-accent-purple"
+                    id="comment-content"
+                    name="content"
+                    class="w-full h-32 bg-transparent border-0 p-4 text-zinc-300 placeholder-zinc-600 resize-none focus:outline-none transition-all"
                 placeholder="Adicionar um comentário..."
+                    required
             ></textarea>
-            <div class="flex justify-end mt-4">
-                <button type="submit" class="btn btn-primary">Responder</button>
+            </div>
+            <div class="flex justify-end mt-4 px-4 pb-4">
+                <button type="submit" class="px-6 py-2.5 btn btn-primary bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg transition-colors">
+                    Responder
+                </button>
             </div>
         </form>
     </div>
+    @else
+    <div class="rounded-2xl mb-6 border border-card p-6 text-center">
+        <p class="text-zinc-400 mb-4">Faça login para comentar</p>
+        <a href="{{ route('login') }}" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg transition-colors">
+            Entrar
+        </a>
+    </div>
+    @endauth
 
     <!-- Comments Section -->
-    <div>
-        <h3 class="text-lg font-semibold text-primary mb-6">Todas as respostas</h3>
+    <div class="border border-card">
+        <h3 class="text-xl font-bold text-white mb-6">Todas as respostas</h3>
         
-        <div class="space-y-6">
-            <!-- Comment 1 -->
-            <div class="bg-card rounded-lg p-6">
-                <div class="flex items-center text-sm text-secondary mb-3">
-                    <div class="w-8 h-8 bg-accent-purple rounded-full flex items-center justify-center text-white text-sm font-semibold mr-3">
-                        N
-                    </div>
-                    <span class="font-medium">NexTurHe4rt</span>
-                    <span class="mx-2">•</span>
-                    <span>Há 3 dias</span>
-                    <span class="mx-2">•</span>
-                    <span class="bg-accent-blue text-white px-2 py-1 rounded text-xs">Autor</span>
-                </div>
-                <p class="text-primary mb-4">For me, it's all about finding a real-world problem to solve. That way, I'm motivated to learn the technology and I have something to show for it.</p>
-                <div class="flex items-center gap-4 text-sm text-secondary">
-                    <button class="flex items-center gap-1 hover:text-primary transition-colors">
-                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M5.293 9.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 7.414V15a1 1 0 11-2 0V7.414L6.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
-                        </svg>
-                        <span>1</span>
-                    </button>
-                    <button class="flex items-center gap-1 hover:text-primary transition-colors">
-                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M14.707 10.293a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L9 12.586V5a1 1 0 012 0v7.586l2.293-2.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
-                        </svg>
-                    </button>
-                    <button class="btn btn-ghost text-sm">Responder</button>
-                    <button class="ml-auto">
-                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z"/>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Reply 1 -->
-            <div class="bg-card rounded-lg p-6 ml-8">
-                <div class="flex items-center text-sm text-secondary mb-3">
-                    <div class="w-8 h-8 bg-accent-purple rounded-full flex items-center justify-center text-white text-sm font-semibold mr-3">
-                        N
-                    </div>
-                    <span class="font-medium">NexTurHe4rt</span>
-                    <span class="mx-2">•</span>
-                    <span>Há 3 dias</span>
-                    <span class="mx-2">•</span>
-                    <span class="bg-accent-green text-white px-2 py-1 rounded text-xs">Resposta</span>
-                </div>
-                <p class="text-primary mb-4">I start with the basics and gradually work my way up to more complex concepts. It's important to have a solid foundation.</p>
-                <div class="flex items-center gap-4 text-sm text-secondary">
-                    <button class="flex items-center gap-1 hover:text-primary transition-colors">
-                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M5.293 9.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 7.414V15a1 1 0 11-2 0V7.414L6.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
-                        </svg>
-                        <span>1</span>
-                    </button>
-                    <button class="flex items-center gap-1 hover:text-primary transition-colors">
-                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M14.707 10.293a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L9 12.586V5a1 1 0 012 0v7.586l2.293-2.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
-                        </svg>
-                    </button>
-                    <button class="btn btn-ghost text-sm">Responder</button>
-                    <button class="ml-auto">
-                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z"/>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Reply 2 -->
-            <div class="bg-card rounded-lg p-6 ml-8">
-                <div class="flex items-center text-sm text-secondary mb-3">
-                    <div class="w-8 h-8 bg-accent-purple rounded-full flex items-center justify-center text-white text-sm font-semibold mr-3">
-                        N
-                    </div>
-                    <span class="font-medium">NexTurHe4rt</span>
-                    <span class="mx-2">•</span>
-                    <span>Há 3 dias</span>
-                    <span class="mx-2">•</span>
-                    <span class="bg-accent-green text-white px-2 py-1 rounded text-xs">Resposta</span>
-                </div>
-                <p class="text-primary mb-4">Great question! I usually start with the official documentation and then find a good tutorial. After that, I build a small project to practice.</p>
-                <div class="flex items-center gap-4 text-sm text-secondary">
-                    <button class="flex items-center gap-1 hover:text-primary transition-colors">
-                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M5.293 9.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 7.414V15a1 1 0 11-2 0V7.414L6.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
-                        </svg>
-                        <span>1</span>
-                    </button>
-                    <button class="flex items-center gap-1 hover:text-primary transition-colors">
-                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M14.707 10.293a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L9 12.586V5a1 1 0 012 0v7.586l2.293-2.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
-                        </svg>
-                    </button>
-                    <button class="btn btn-ghost text-sm">Responder</button>
-                    <button class="ml-auto">
-                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z"/>
-                        </svg>
-                    </button>
-                </div>
-            </div>
+        <div id="comments-container" class="space-y-6">
+            @foreach($post->comments as $comment)
+                @include('components.comment', ['comment' => $comment, 'post' => $post, 'level' => 0])
+            @endforeach
         </div>
     </div>
 </div>
+
 @endsection
