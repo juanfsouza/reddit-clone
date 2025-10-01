@@ -2,44 +2,21 @@
 
 <div class="post-card">
     <div class="flex">
-        {{-- Seção de votos (lateral esquerda) --}}
-        <div class="flex flex-col items-center mr-4">
-            <button class="vote-btn upvote" 
-                    data-post-id="{{ $post->id }}"
-                    data-action="upvote"
-                    title="Upvote">
-                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd" d="M5.293 9.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 7.414V15a1 1 0 11-2 0V7.414L6.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
-                </svg>
-            </button>
-            
-            <span class="text-sm font-medium text-primary my-1">
-                {{ $post->score }}
-            </span>
-            
-            <button class="vote-btn downvote" 
-                    data-post-id="{{ $post->id }}"
-                    data-action="downvote"
-                    title="Downvote">
-                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd" d="M14.707 10.293a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L9 12.586V5a1 1 0 012 0v7.586l2.293-2.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
-                </svg>
-            </button>
-        </div>
 
         {{-- Conteúdo do post --}}
         <div class="flex-1">
             {{-- Informações do post --}}
             <div class="flex items-center text-sm text-secondary mb-2">
+                <div class="w-6 h-6 bg-accent-purple rounded-full flex items-center justify-center text-white text-xs font-semibold mr-2 overflow-hidden">
+                    @if($post->user->avatar)
+                        <img src="{{ Storage::url($post->user->avatar) }}" alt="{{ $post->user->name }}" class="w-full h-full object-cover">
+                    @else
+                        {{ $post->user->avatar_initial }}
+                    @endif
+                </div>
                 @if($showSubreddit)
-                    <span class="text-lg mr-2">🤓</span>
                     <span class="font-medium text-accent-purple">r/{{ $post->subreddit->name }}</span>
-                    <span class="mx-1">•</span>
                 @endif
-                <span>Posted by u/{{ $post->user->name }}</span>
-                <span class="mx-1">•</span>
-                <span>{{ $post->time_ago }}</span>
-                
                 @if($post->is_pinned)
                     <span class="mx-1 text-accent-orange font-medium">📌 Pinned</span>
                 @endif
@@ -59,14 +36,6 @@
                 </div>
             @endif
             
-            {{-- Imagem do post --}}
-            @if($post->type === 'image' && $post->image)
-                <div class="mb-4">
-                    <img src="{{ Storage::url($post->image) }}" 
-                         alt="{{ $post->title }}"
-                         class="max-w-full h-auto rounded-lg">
-                </div>
-            @endif
             
             {{-- Link do post --}}
             @if($post->type === 'link' && $post->url)
@@ -90,24 +59,30 @@
                     <span>{{ $post->comments_count }}</span>
                 </button>
                 
-                {{-- Compartilhar --}}
-                <button class="flex items-center space-x-1 hover:text-primary transition-colors">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"/>
-                    </svg>
-                    <span>Share</span>
+                <button class="vote-btn upvote" 
+                    data-post-id="{{ $post->id }}"
+                    data-action="upvote"
+                    title="Upvote">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5"/>
+                </svg>
                 </button>
                 
-                {{-- Salvar --}}
-                <button class="btn btn-ghost text-sm">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+                <span class="text-sm font-medium text-primary my-1">
+                    {{ $post->score }}
+                </span>
+                
+                <button class="vote-btn downvote" 
+                        data-post-id="{{ $post->id }}"
+                        data-action="downvote"
+                        title="Downvote">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14H5.236a2 2 0 01-1.789-2.894l3.5-7A2 2 0 018.737 3h4.018c.163 0 .326.02.485.06L17 4m-7 10v2a2 2 0 002 2h.095c.5 0 .905-.405.905-.905 0 .714.211 1.412.608 2.006L17 13v9m-7-10h2M17 4h2a2 2 0 012 2v6a2 2 0 01-2 2h-2.5"/>
                     </svg>
-                    Save
                 </button>
                 
                 {{-- Responder --}}
-                <button class="btn btn-primary text-sm ml-auto">
+                <button class="btn btn-primary text-sm">
                     Responder
                 </button>
             </div>
